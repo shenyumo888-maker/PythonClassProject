@@ -1,0 +1,22 @@
+{% extends "base.html" %}  <!-- 继承全局基础模板 -->
+
+{% block content %}
+<div class="container mt-5">
+    <h2>用户注册</h2>
+    <form method="post">
+        {% csrf_token %}  <!-- Django防跨站请求伪造 -->
+        {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field }}  <!-- 渲染表单字段 -->
+                <!-- 显示表单错误信息 -->
+                {% if field.errors %}
+                    <div class="text-danger">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">注册</button>
+    </form>
+    <p>已有账号？<a href="{% url 'accounts:login' %}">去登录</a></p>
+</div>
+{% endblock %}

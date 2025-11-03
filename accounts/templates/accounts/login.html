@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>用户登录</h2>
+    <!-- 显示登录错误信息 -->
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            用户名或密码不正确，请重新输入。
+        </div>
+    {% endif %}
+
+    <!-- 登录表单 -->
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">{{ form.username.label }}</label>
+            {{ form.username }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">{{ form.password.label }}</label>
+            {{ form.password }}
+        </div>
+        <button type="submit" class="btn btn-primary">登录</button>
+        <!-- 登录成功后跳回之前访问的页面（默认跳首页） -->
+        <input type="hidden" name="next" value="{{ next }}">
+    </form>
+
+    <!-- 跳转注册页 -->
+    <p class="mt-3">还没有账号？<a href="{% url 'accounts:register' %}">去注册</a></p>
+</div>
+{% endblock %}

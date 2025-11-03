@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>编辑个人资料</h2>
+    <form method="post" enctype="multipart/form-data"> 
+        {% csrf_token %}
+        <!-- 渲染用户基本信息表单 -->
+        <div class="mb-4">
+            <h4>基本信息</h4>
+            {% for field in user_form %}
+                <div class="mb-3">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <!-- 渲染Profile表单（头像+简介） -->
+        <div class="mb-4">
+            <h4>个人资料</h4>
+            {% for field in profile_form %}
+                <div class="mb-3">
+                    <label class="form-label">{{ field.label }}</label>
+                    {% if field.name == 'avatar' %}
+                        <!-- 显示当前头像（若存在） -->
+                        {% if field.value %}
+                            <div class="mb-2">
+                                <img src="{{ field.value.url }}" alt="当前头像" style="width: 100px;">
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary">保存修改</button>
+        <a href="{% url 'accounts:user_profile' username=request.user.username %}" class="btn btn-secondary">取消</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>用户注册</h2>
+    <form method="post">
+        {% csrf_token %}
+        <!-- 用户名 -->
+        <div class="mb-3">
+            <label class="form-label">{{ form.username.label }}</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <div class="text-danger">{{ form.username.errors }}</div>
+            {% endif %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">{{ form.email.label }}</label>
+            {{ form.email }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">{{ form.first_name.label }}</label>
+            {{ form.first_name }}
+        </div>
+        <!-- 密码1-->
+        <div class="mb-3">
+            <label class="form-label">{{ form.password1.label }}</label>
+            {{ form.password1 }}
+            <small class="form-text text-muted">{{ form.password1.help_text }}</small>
+        </div>
+        <!-- 密码2-->
+        <div class="mb-3">
+            <label class="form-label">{{ form.password2.label }}</label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+                <div class="text-danger">{{ form.password2.errors }}</div>
+            {% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary">注册</button>
+    </form>
+    <p class="mt-3">已有账号？<a href="{% url 'accounts:login' %}">去登录</a></p>
+</div>
+{% endblock %}

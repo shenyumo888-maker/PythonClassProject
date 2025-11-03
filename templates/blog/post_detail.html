@@ -1,0 +1,44 @@
+<!-- templates/blog/post_detail.html -->
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} - 我的博客{% endblock %}
+
+{% block content %}
+<article class="mb-4">
+  <h1>{{ post.title }}</h1>
+  <p class="text-muted">作者：{{ post.author.username }} • {{ post.created_at|date:"Y-m-d H:i" }}</p>
+  <div class="mb-3">
+    {{ post.content|linebreaks }}
+  </div>
+
+  <div class="mb-3">
+    <form method="post" action="{% url 'comments:toggle_like' slug=post.slug %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-primary">
+        {% if user_liked %}已赞{% else %}点赞{% endif %} ({{ likes_count }})
+      </button>
+    </form>
+
+    {% if user.is_authenticated and (post.author == user or user.is_superuser) %}
+      <a href="{% url 'blog:post_edit' slug=post.slug %}" class="btn btn-sm btn-secondary">编辑</a>
+      <a href="{% url 'blog:post_delete' slug=post.slug %}" class="btn btn-sm btn-danger">删除</a>
+    {% endif %}
+  </div>
+</article>
+
+<hr>
+<section id="comments">
+  <h4>评论</h4>
+  {% include 'comments/_list.html' with comments=comments post=post %}
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'comments:add_comment' slug=post.slug %}">
+      {% csrf_token %}
+      <div class="mb-3">
+        <textarea class="form-control" name="content" rows="3" placeholder="写下你的评论..."></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">提交评论</button>
+    </form>
+  {% else %}
+    <p><a href="{% url 'accounts:login' %}">登录</a> 后可发表评论。</p>
+  {% endif %}
+</section>
+{% endblock %}
