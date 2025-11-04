@@ -1,0 +1,11 @@
+<!-- templates/blog/post_create.html -->
+{% extends "base.html" %}
+{% block content %}
+<h1>创建文章</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">保存</button>
+</form>
+<a href="{% url 'blog:post_list' %}">取消</a>
+{% endblock %}
