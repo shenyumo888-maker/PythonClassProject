@@ -9,11 +9,11 @@
 {% if user.is_authenticated %}
   {% if user == post.author or user.is_staff %}
     <p>
-      <a href="{% url 'post_edit' slug=post.slug %}">编辑</a> |
-      <a href="{% url 'post_delete' slug=post.slug %}">删除</a>
+      <a href="{% url 'blog:post_edit' slug=post.slug %}">编辑</a> |
+      <a href="{% url 'blog:post_delete' slug=post.slug %}">删除</a>
     </p>
   {% endif %}
 {% endif %}
 
-<a href="{% url 'post_list' %}">返回列表</a>
+<a href="{% url 'blog:post_list' %}">返回列表</a>
 {% endblock %}

@@ -1,4 +1,3 @@
-# blog/views.py
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
@@ -6,10 +5,12 @@ from django.http import HttpResponseForbidden
 from django.urls import reverse
 from .models import Post
 from .forms import PostForm
+from django.utils import timezone
+
 
 def post_list(request):
-    qs = Post.objects.filter(published=True)
-    paginator = Paginator(qs, 5)  # 每页 5 条
+    qs = Post.objects.filter(published=True)  # 只显示已发布文章
+    paginator = Paginator(qs, 5)
     page = request.GET.get('page', 1)
     try:
         posts = paginator.page(page)
@@ -17,7 +18,7 @@ def post_list(request):
         posts = paginator.page(1)
     except EmptyPage:
         posts = paginator.page(paginator.num_pages)
-    return render(request, 'blog/post_list.html', {'posts': posts})
+    return render(request, 'blog/post_list.html', {'page_obj': posts})
 
 def post_detail(request, slug):
     post = get_object_or_404(Post, slug=slug)
@@ -30,8 +31,9 @@ def post_create(request):
         if form.is_valid():
             post = form.save(commit=False)
             post.author = request.user
+            post.published = True                   # 自动设置为已发布
+            post.published_date = timezone.now()    # 自动填充发布时间
             post.save()
-            # 创建文章后重定向到文章详情页
             return redirect('blog:post_detail', slug=post.slug)
     else:
         form = PostForm()
@@ -46,8 +48,11 @@ def post_edit(request, slug):
         form = PostForm(request.POST, instance=post)
         if form.is_valid():
             post = form.save(commit=False)
+            # 如果文章之前没有发布时间，设置为当前时间
+            if not post.published_date:
+                post.published_date = timezone.now()
+            post.published = True   # 编辑完成后保证已发布
             post.save()
-            # 编辑完成后重定向到详情页
             return redirect('blog:post_detail', slug=post.slug)
     else:
         form = PostForm(instance=post)
@@ -60,6 +65,5 @@ def post_delete(request, slug):
         return HttpResponseForbidden("你没有权限删除该文章。")
     if request.method == 'POST':
         post.delete()
-        # 删除后重定向到列表页
         return redirect('blog:post_list')
     return render(request, 'blog/post_delete_confirm.html', {'post': post})

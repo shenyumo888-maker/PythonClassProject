@@ -1,11 +1,9 @@
-<!-- templates/blog/post_create.html -->
 {% extends "base.html" %}
 {% block content %}
-<h1>创建文章</h1>
+<h1>{% if post %}编辑文章{% else %}写文章{% endif %}</h1>
 <form method="post">
   {% csrf_token %}
   {{ form.as_p }}
-  <button type="submit">保存</button>
+  <button type="submit">提交</button>
 </form>
-<a href="{% url 'blog:post_list' %}">取消</a>
 {% endblock %}

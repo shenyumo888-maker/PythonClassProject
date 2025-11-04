@@ -1,45 +1,31 @@
 # Python
-*.pyc
-*.pyo
 __pycache__/
-*.pyd
-*.pdb
-*.pkl
-*.egg
+*.py[cod]
 *.egg-info/
+*.egg
 dist/
 build/
 
+# Virtualenv
+venv/
+env/
+ClassProject/    # 你之前虚拟环境名称，如果是 ClassProject 就忽略它
+*.env
+
 # Django
 *.sqlite3
-db.sqlite3
 media/
+staticfiles/
 *.log
-*.pot
-*.pyc
-*.mo
-*.pyc
-
-# Django migrations
-*/migrations/*.pyc
-*/migrations/*.py
-!*/migrations/__init__.py
-
-# Virtual Environment
-venv/
-ClassProject/
-env/
-ENV/
-.env
 
 # IDEs
 .vscode/
 .idea/
-*.sublime-project
-*.sublime-workspace
+*.swp
 
-# macOS
+# mac/windows
 .DS_Store
-
-# Windows
 Thumbs.db
+
+# Node
+node_modules/
